@@ -1,0 +1,27 @@
+'use client';
+
+import { useAuth } from '@/hooks/use-auth';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { HandCoins } from 'lucide-react';
+
+export default function HomePage() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading) {
+      if (user) {
+        router.replace('/dashboard');
+      } else {
+        router.replace('/login');
+      }
+    }
+  }, [user, loading, router]);
+
+  return (
+    <div className="flex h-screen w-full items-center justify-center bg-background">
+      <HandCoins className="h-10 w-10 animate-bounce text-primary" />
+    </div>
+  );
+}
